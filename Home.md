@@ -19,4 +19,4 @@ For detailed instructions, see the [installation guide](Installation).
 ## See also
 - [API reference](https://cedx.github.io/which.js)
 - [npm package](https://www.npmjs.com/package/@cedx/which)
-- [Code coverage](https://coveralls.io/bitbucket/cedx/which.js)
+- [Code coverage](https://coveralls.io/github/cedx/which.js)
