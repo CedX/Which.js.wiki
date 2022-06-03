@@ -29,13 +29,16 @@ The `ResultSet.first()` method returns a `Promise` that resolves with the absolu
 If the executable could not be located, the promise rejects.
 
 ```javascript
-import Which;
-using tink.CoreApi;
+import console from "node:console";
+import which from "@cedx/which";
 
-function main() which("foobar").first().handle(outcome -> switch outcome {
-  case Success(path): Sys.println('The "foobar" command is located at: $path');
-  case Failure(error): Sys.println(error.message);
-});
+try {
+  const path = await which("foobar").first();
+  console.log(`The "foobar" command is located at: ${path}`);
+}
+catch (error) {
+  console.error(error.message);
+}
 ```
 
 ### **stream()**: RealStream&lt;String&gt;
