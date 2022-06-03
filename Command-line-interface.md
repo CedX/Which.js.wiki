@@ -1,10 +1,10 @@
 From a command prompt, install the `which` executable:
 
 ```shell
-npm install --location=global @cedx/which
+npm install --global @cedx/which
 ```
 
-> Consider adding the [`npm install --location=global`](https://docs.npmjs.com/files/folders) executables directory to your system path.
+> Consider adding the [`npm install --global`](https://docs.npmjs.com/files/folders) executables directory to your system path.
 
 Then use it to find the instances of an executable command:
 
