@@ -41,18 +41,16 @@ catch (error) {
 }
 ```
 
-### **stream()**: RealStream&lt;String&gt;
-The `ResultSet.stream()` method returns a `RealStream` that yields the absolute path of the instances of an executable found in the system path.
+### **stream()**: AsyncIterableIterator&lt;string&gt;
+The `ResultSet.stream()` method returns an asynchronous generator that yields the absolute path of the instances of an executable found in the system path.
 
 ```javascript
-import Which;
-import tink.streams.Stream.Handled;
-using tink.CoreApi;
+import console from "node:console";
+import which from "@cedx/which";
 
-function main() which("foobar").stream().forEach(path -> {
-  Sys.println('The "foobar" command is located at: $path');
-  Handled.Resume;
-});
+for await (const path of which("foobar").stream()) {
+  console.log(`The "foobar" command is located at: ${path}`);
+}
 ```
 
 ## Options
