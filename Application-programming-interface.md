@@ -1,79 +1,73 @@
-This library provides a single function, `which()`, allowing to locate a command in the system path:
+This package provides the `which(command: string)` function, allowing to locate a command in the system path.
 
-```js
-import {which} from "@cedx/which";
+This function takes the name of the command to locate, and returns a `ResultSet` with the three following methods :
 
-async function main() {
-  try {
-    // `path` is the absolute path to the executable.
-    const path = await which("foobar");
-    console.log(`The command 'foobar' is located at: ${path}`);
-  }
+- `all()` : get all instances of the searched command.
+- `first()` : get the first instance of the searched command.
+- `stream()` : get a stream of instances of the searched command.
 
-  catch (err) {
-    // `err` is an instance of `FinderError`.
-    console.log(`The command '${err.command}' was not found.`);
-  }
+### **all()**: Promise&lt;string[]&gt;
+The `ResultSet.all()` method returns a `Promise` that resolves with the absolute paths of all instances of an executable found in the system path.
+If the executable could not be located, the promise rejects.
+
+```javascript
+import console from "node:console";
+import which from "@cedx/which";
+
+try {
+  const paths = await which("foobar").all();
+  paths.forEach(path => console.log(`- ${path}`));
+}
+catch (error) {
+  console.error(error.message);
 }
 ```
 
-The function returns a [`Promise<string>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) that resolves with the absolute path of the first instance of the executables found. If the command could not be located, the promise rejects with a `FinderError`.
+### **first()**: Promise&lt;string&gt;
+The `ResultSet.first()` method returns a `Promise` that resolves with the absolute path of the first instance of an executable found in the system path.
+If the executable could not be located, the promise rejects.
+
+```javascript
+import Which;
+using tink.CoreApi;
+
+function main() which("foobar").first().handle(outcome -> switch outcome {
+  case Success(path): Sys.println('The "foobar" command is located at: $path');
+  case Failure(error): Sys.println(error.message);
+});
+```
+
+### **stream()**: RealStream&lt;String&gt;
+The `ResultSet.stream()` method returns a `RealStream` that yields the absolute path of the instances of an executable found in the system path.
+
+```javascript
+import Which;
+import tink.streams.Stream.Handled;
+using tink.CoreApi;
+
+function main() which("foobar").stream().forEach(path -> {
+  Sys.println('The "foobar" command is located at: $path');
+  Handled.Resume;
+});
+```
 
 ## Options
-The behavior of the `which()` function can be customized using the following options.
+The behavior of the `which(command: string, options?: Partial<FinderOptions>)` function can be customized using the following options.
 
-### **all**: boolean
-A value indicating whether to return all executables found, instead of just the first one.
+### **extensions**: string[]
+An array of strings specifying the list of executable file extensions.
+On Windows, defaults to the list of extensions provided by the `PATHEXT` environment variable.
 
-If you pass `true` as parameter value, the function will return a `Promise<string[]>` providing all paths found, instead of a `Promise<string>`:
-
-```js
-import {which} from "@cedx/which";
-
-async function main() {
-  const paths = await which("foobar", {all: true});
-  console.log("The command 'foobar' was found at these locations:");
-  for (const path of paths) console.log(path);
-}
-```
-
-### **extensions**: string|string[]
-The executable file extensions, provided as a string or a list of file extensions. Defaults to the list of extensions provided by the `PATHEXT` environment variable.
-
-```js
-which("foobar", {extensions: ".FOO;.EXE;.CMD"});
-which("bazqux", {extensions: [".foo", ".exe", ".cmd"]});
+```javascript
+which("foobar", {extensions: [".foo", ".exe", ".cmd"]});
 ```
 
 > The `extensions` option is only meaningful on the Windows platform, where the executability of a file is determined from its extension.
 
-### **onError**: (command: string) => any
-By default, when the specified command cannot be located, a `FinderError` is thrown. You can disable this exception by providing your own error handler:
+### **paths**: string[]
+An array of strings specifying the system paths from which the given command will be searched.
+Defaults to the list of directories provided by the `PATH` environment variable.
 
-```js
-import {which} from "@cedx/which";
-
-async function main() {
-  const path = await which("foobar", {onError: command => ""});
-  if (!path.length) console.log("The command 'foobar' was not found");
-  else console.log(`The command 'foobar' is located at: ${path}`);
-}
-```
-
-When an `onError` handler is provided, it is called with the command as argument, and its return value is used instead. This is preferable to throwing and then immediately catching the `FinderError`.
-
-### **path**: string|string[]
-The system path, provided as a string or a list of directories. Defaults to the list of paths provided by the `PATH` environment variable.
-
-```js
-which("foobar", {path: "/usr/local/bin:/usr/bin"});
-which("bazqux", {path: ["/usr/local/bin", "/usr/bin"]});
-```
-
-### **pathSeparator**: string
-The character used to separate paths in the system path. Defaults to the [`path.delimiter`](https://nodejs.org/api/path.html#path_path_delimiter) constant.
-
-```js
-which("foobar", {pathSeparator: "#"});
-// For example: "/usr/local/bin#/usr/bin"
+```javascript
+which("foobar", {paths: ["/usr/local/bin", "/usr/bin"]});
 ```
