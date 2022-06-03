@@ -16,6 +16,7 @@ import which from "@cedx/which";
 
 try {
   const paths = await which("foobar").all();
+  console.log('The "foobar" command is available at these locations:');
   paths.forEach(path => console.log(`- ${path}`));
 }
 catch (error) {
