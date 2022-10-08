@@ -20,7 +20,7 @@ try {
   paths.forEach(path => console.log(`- ${path}`));
 }
 catch (error) {
-  console.error(error.message);
+  console.error(error);
 }
 ```
 
@@ -37,7 +37,7 @@ try {
   console.log(`The "foobar" command is located at: ${path}`);
 }
 catch (error) {
-  console.error(error.message);
+  console.error(error);
 }
 ```
 
