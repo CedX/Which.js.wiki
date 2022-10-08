@@ -54,7 +54,7 @@ for await (const path of which("foobar").stream()) {
 ```
 
 ## Options
-The behavior of the `which(command: string, options?: Partial<FinderOptions>)` function can be customized using the following options.
+The behavior of the `which(command: string, options?: FinderOptions)` function can be customized using the following options.
 
 ### **extensions**: string[]
 An array of strings specifying the list of executable file extensions.
