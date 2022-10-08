@@ -11,15 +11,19 @@ Then use it to find the instances of an executable command:
 ```shell
 $ which --help
 
-Usage: which [options] <command>
-
 Find the instances of an executable in the system path.
 
+Usage:
+  which [options] <command>
+
+Arguments:
+  command        The name of the executable to find.
+
 Options:
-  -v, --version  output the version number
-  -a, --all      list all executable instances found (instead of just the first one)
-  -s, --silent   silence the output, just return the exit code (0 if any executable is found, otherwise 1)
-  -h, --help     display help for command
+  -a, --all      List all executable instances found (instead of just the first one).
+  -s, --silent   Silence the output, just return the exit code (0 if any executable is found, otherwise 1).
+  -h, --help     Display this help.
+  -v, --version  Output the version number.
 ```
 
 For example:
