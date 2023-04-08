@@ -15,6 +15,6 @@ For detailed instructions, see the [installation guide](Installation).
 - [Command line interface](Command-line-interface)
 
 ## See also
-- [API reference](https://cedx.github.io/which.js)
+- [API reference](https://docs.belin.io/which.js)
 - [npm package](https://www.npmjs.com/package/@cedx/which)
 - [Code coverage](https://app.codecov.io/gh/cedx/which.js)
