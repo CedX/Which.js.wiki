@@ -6,7 +6,7 @@ This function takes the name of the command to locate, and returns a `ResultSet`
 - `first()` : get the first instance of the searched command.
 - `stream()` : get a stream of instances of the searched command.
 
-### **all()**: Promise&lt;string[]&gt;
+### **all()**: Promise&lt;Array&lt;string&gt;&gt;
 The `ResultSet.all()` method returns a `Promise` that resolves with the absolute paths of all instances of an executable found in the system path.
 If the executable could not be located, the promise rejects.
 
@@ -61,7 +61,7 @@ catch (error) {
 ## Options
 The behavior of the `which(command: string, options?: FinderOptions)` function can be customized using the following options.
 
-### **extensions**: string[]
+### **extensions**: Array&lt;string&gt;
 An array of strings specifying the list of executable file extensions.
 On Windows, defaults to the list of extensions provided by the `PATHEXT` environment variable.
 
@@ -73,7 +73,7 @@ which("foobar", {extensions: [".foo", ".exe", ".cmd"]});
 > The `extensions` option is only meaningful on the Windows platform,
 > where the executability of a file is determined from its extension.
 
-### **paths**: string[]
+### **paths**: Array&lt;string&gt;
 An array of strings specifying the system paths from which the given command will be searched.
 Defaults to the list of directories provided by the `PATH` environment variable.
 
