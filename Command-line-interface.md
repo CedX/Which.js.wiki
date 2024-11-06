@@ -7,7 +7,7 @@ $ npx @cedx/which --help
 Find the instances of an executable in the system path.
 
 Usage:
-  npx @cedx/which [options] <command>
+  which [options] <command>
 
 Arguments:
   command        The name of the executable to find.
