@@ -12,7 +12,7 @@ If the executable could not be located, the promise rejects.
 
 ```js
 import console from "node:console";
-import which from "@cedx/which";
+import {which} from "@cedx/which";
 
 try {
   const paths = await which("foobar").all();
@@ -30,7 +30,7 @@ If the executable could not be located, the promise rejects.
 
 ```js
 import console from "node:console";
-import which from "@cedx/which";
+import {which} from "@cedx/which";
 
 try {
   const path = await which("foobar").first();
@@ -46,7 +46,7 @@ The `ResultSet.stream()` method returns an asynchronous generator that yields th
 
 ```js
 import console from "node:console";
-import which from "@cedx/which";
+import {which} from "@cedx/which";
 
 try {
   const stream = which("foobar").stream();
