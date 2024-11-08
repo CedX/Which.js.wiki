@@ -22,6 +22,9 @@ Options:
 Then use it to find the instances of an executable program. For example:
 
 ```shell
+npx @cedx/which node
+# /usr/bin/node
+
 npx @cedx/which --all node
 # /usr/bin/node
 # /usr/local/bin/node
