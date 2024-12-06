@@ -49,7 +49,7 @@ import console from "node:console";
 import {which} from "@cedx/which";
 
 try {
-  const stream = which("foobar").stream;
+  const {stream} = which("foobar");
   console.log('The "foobar" command is available at these locations:');
   for await (const path of stream) console.log(`- ${path}`);
 }
