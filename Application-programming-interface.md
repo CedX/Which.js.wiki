@@ -1,13 +1,13 @@
 This package provides the `which(command: string)` function, allowing to locate a command in the system path.
 
-This function takes the name of the command to locate, and returns a `ResultSet` with the three following methods:
+This function takes the name of the command to locate, and returns a `ResultSet` with the three following properties:
 
-- `all()` : get all instances of the searched command.
-- `first()` : get the first instance of the searched command.
-- `stream()` : get a stream of instances of the searched command.
+- `all` : get all instances of the searched command.
+- `first` : get the first instance of the searched command.
+- `stream` : get a stream of instances of the searched command.
 
-### **all()**: Promise&lt;Array&lt;string&gt;&gt;
-The `ResultSet.all()` method returns a `Promise` that resolves with the absolute paths of all instances of an executable found in the system path.
+### **all**: Promise&lt;Array&lt;string&gt;&gt;
+The `ResultSet.all` property returns a `Promise` that resolves with the absolute paths of all instances of an executable found in the system path.
 If the executable could not be located, the promise rejects.
 
 ```js
@@ -15,7 +15,7 @@ import console from "node:console";
 import {which} from "@cedx/which";
 
 try {
-  const paths = await which("foobar").all();
+  const paths = await which("foobar").all;
   console.log('The "foobar" command is available at these locations:');
   for (const path of paths) console.log(`- ${path}`);
 }
@@ -24,8 +24,8 @@ catch (error) {
 }
 ```
 
-### **first()**: Promise&lt;string&gt;
-The `ResultSet.first()` method returns a `Promise` that resolves with the absolute path of the first instance of an executable found in the system path.
+### **first**: Promise&lt;string&gt;
+The `ResultSet.first` property returns a `Promise` that resolves with the absolute path of the first instance of an executable found in the system path.
 If the executable could not be located, the promise rejects.
 
 ```js
@@ -33,7 +33,7 @@ import console from "node:console";
 import {which} from "@cedx/which";
 
 try {
-  const path = await which("foobar").first();
+  const path = await which("foobar").first;
   console.log(`The "foobar" command is located at: ${path}`);
 }
 catch (error) {
@@ -41,15 +41,15 @@ catch (error) {
 }
 ```
 
-### **stream()**: AsyncGenerator&lt;string, void&gt;
-The `ResultSet.stream()` method returns an asynchronous generator that yields the absolute path of the instances of an executable found in the system path.
+### **stream**: AsyncGenerator&lt;string, void&gt;
+The `ResultSet.stream` property returns an asynchronous generator that yields the absolute path of the instances of an executable found in the system path.
 
 ```js
 import console from "node:console";
 import {which} from "@cedx/which";
 
 try {
-  const stream = which("foobar").stream();
+  const stream = which("foobar").stream;
   console.log('The "foobar" command is available at these locations:');
   for await (const path of stream) console.log(`- ${path}`);
 }
