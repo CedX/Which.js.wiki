@@ -33,8 +33,8 @@ import console from "node:console";
 import {which} from "@cedx/which";
 
 try {
-  const path = await which("foobar").first;
-  console.log(`The "foobar" command is located at: ${path}`);
+  const {first} = await which("foobar");
+  console.log(`The "foobar" command is located at: ${first}`);
 }
 catch (error) {
   console.error(error instanceof Error ? error.message : error);
