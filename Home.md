@@ -13,3 +13,6 @@ For detailed instructions, see the [installation guide](Installation).
 ## Usage
 - [Application programming interface](Application-programming-interface)
 - [Command line interface](Command-line-interface)
+
+## See also
+- [API reference](https://cedx.github.io/which.js)
