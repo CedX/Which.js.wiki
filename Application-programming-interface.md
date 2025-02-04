@@ -15,9 +15,9 @@ import console from "node:console";
 import {which} from "@cedx/which";
 
 try {
-  const paths = await which("foobar").all;
+  const {all} = await which("foobar");
   console.log('The "foobar" command is available at these locations:');
-  for (const path of paths) console.log(`- ${path}`);
+  for (const path of all) console.log(`- ${path}`);
 }
 catch (error) {
   console.error(error instanceof Error ? error.message : error);
