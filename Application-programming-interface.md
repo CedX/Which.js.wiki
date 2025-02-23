@@ -42,7 +42,7 @@ catch (error) {
 ```
 
 ### **stream**: AsyncGenerator&lt;string, void&gt;
-The `ResultSet.stream` property returns an asynchronous generator that yields the absolute path of the instances of an executable found in the system path.
+The `ResultSet.stream` property returns an asynchronous generator that yields the absolute path for each executable found in the system path.
 
 ```js
 import console from "node:console";
