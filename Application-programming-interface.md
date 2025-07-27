@@ -41,7 +41,7 @@ catch (error) {
 }
 ```
 
-### **stream**: AsyncGenerator&lt;string&gt;
+### **stream**: AsyncGenerator&lt;string, void, void&gt;
 The `ResultSet.stream` property returns an asynchronous generator that yields the absolute path for each executable found in the system path.
 
 ```js
