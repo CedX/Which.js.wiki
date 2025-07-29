@@ -1,4 +1,4 @@
-From a command prompt, you can invoke the `which` executable by using
+From a command prompt, you can invoke the `Which` executable by using
 the [`npx` command](https://docs.npmjs.com/cli/commands/npx):
 
 ```shell
