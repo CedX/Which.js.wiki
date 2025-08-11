@@ -2,7 +2,7 @@ This package provides the `which(command: string)` function, allowing to locate 
 This function takes the name of the command to locate, and returns a `ResultSet` instance.
 
 The `ResultSet` class implements the [async iterable protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_async_iterator_and_async_iterable_protocols).  
-It is therefore possible to iterate over the results using a `for await` loop:
+It is therefore possible to iterate over the results using a `for await...of` loop:
 
 ```js
 import {which} from "@cedx/which";
