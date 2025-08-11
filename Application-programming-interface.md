@@ -1,6 +1,10 @@
 This package provides the `which(command: string)` function, allowing to locate a command in the system path.
 
-This function takes the name of the command to locate, and returns a `ResultSet` with the two following properties:
+This function takes the name of the command to locate, and returns a `ResultSet` instance.  
+The `ResultSet` class implements the [async iterable protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_async_iterator_and_async_iterable_protocols).
+
+
+The `ResultSet` class also provides two convenient properties:
 
 - `all` : get all instances of the searched command.
 - `first` : get the first instance of the searched command.
