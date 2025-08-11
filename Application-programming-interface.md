@@ -57,23 +57,6 @@ catch (error) {
 }
 ```
 
-### **stream**: AsyncGenerator&lt;string, void, void&gt;
-The `ResultSet.stream` property returns an asynchronous generator that yields the absolute path for each executable found in the system path.
-
-```js
-import console from "node:console";
-import {which} from "@cedx/which";
-
-try {
-  const {stream} = which("foobar");
-  console.log('The "foobar" command is available at these locations:');
-  for await (const path of stream) console.log(`- ${path}`);
-}
-catch (error) {
-  console.error(error instanceof Error ? error.message : error);
-}
-```
-
 ## Options
 The behavior of the `which(command: string, options?: FinderOptions)` function can be customized using the following options.
 
