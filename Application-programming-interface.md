@@ -1,10 +1,9 @@
 This package provides the `which(command: string)` function, allowing to locate a command in the system path.
 
-This function takes the name of the command to locate, and returns a `ResultSet` with the three following properties:
+This function takes the name of the command to locate, and returns a `ResultSet` with the two following properties:
 
 - `all` : get all instances of the searched command.
 - `first` : get the first instance of the searched command.
-- `stream` : get a stream of instances of the searched command.
 
 ### **all**: Promise&lt;string[]&gt;
 The `ResultSet.all` property returns a `Promise` that resolves with the absolute paths of all instances of an executable found in the system path.
